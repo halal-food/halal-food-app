@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../screens/main_screen.dart';
+import '../main_navigation.dart';
 
 class AppRouter {
   static const home = '/';
 
   static final routes = <String, WidgetBuilder>{
-    home: (_) => const MainScreen(),
+    home: (_) => const MainNavigation(),
   };
 }
