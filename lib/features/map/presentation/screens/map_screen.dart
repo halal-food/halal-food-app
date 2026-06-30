@@ -3,8 +3,11 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
-import '../controllers/map_controller.dart';
-import '../services/location_service.dart';
+import '../../../../core/controllers/map_controller.dart';
+import '../../../../core/services/location_service.dart';
+
+import '../../data/demo_places.dart';
+import '../widgets/place_marker.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -18,7 +21,6 @@ class _MapScreenState extends State<MapScreen> {
   final LocationService locationService = LocationService();
 
   LatLng currentPosition = const LatLng(55.7558, 37.6176);
-
   bool loading = true;
 
   @override
@@ -29,39 +31,23 @@ class _MapScreenState extends State<MapScreen> {
 
   Future<void> _loadLocation() async {
     try {
-      Position? position = await locationService.getCurrentLocation();
-
+      final position = await locationService.getCurrentLocation();
       if (position != null) {
-        currentPosition = LatLng(
-          position.latitude,
-          position.longitude,
-        );
+        currentPosition = LatLng(position.latitude, position.longitude);
       }
     } catch (e) {
-      debugPrint("Location error: $e");
-    } finally {
-      if (mounted) {
-        setState(() {
-          loading = false;
-        });
-
-        mapController.moveTo(currentPosition);
-      }
+      debugPrint('GPS error: $e');
     }
+    if (!mounted) return;
+    setState(() => loading = false);
+    mapController.moveTo(currentPosition);
   }
 
   Future<void> _goToCurrentLocation() async {
-    Position? position = await locationService.getCurrentLocation();
-
+    final position = await locationService.getCurrentLocation();
     if (position == null) return;
-
-    currentPosition = LatLng(
-      position.latitude,
-      position.longitude,
-    );
-
+    currentPosition = LatLng(position.latitude, position.longitude);
     mapController.moveTo(currentPosition);
-
     setState(() {});
   }
 
@@ -69,9 +55,7 @@ class _MapScreenState extends State<MapScreen> {
   Widget build(BuildContext context) {
     if (loading) {
       return const Scaffold(
-        body: Center(
-          child: CircularProgressIndicator(),
-        ),
+        body: Center(child: CircularProgressIndicator()),
       );
     }
 
@@ -84,12 +68,11 @@ class _MapScreenState extends State<MapScreen> {
         mapController: mapController.controller,
         options: MapOptions(
           initialCenter: currentPosition,
-          initialZoom: 16,
+          initialZoom: 15,
         ),
         children: [
           TileLayer(
-            urlTemplate:
-            'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+            urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
             userAgentPackageName: 'com.example.halal_food',
           ),
           MarkerLayer(
@@ -104,17 +87,25 @@ class _MapScreenState extends State<MapScreen> {
                   decoration: BoxDecoration(
                     color: Colors.blue,
                     shape: BoxShape.circle,
-                    border: Border.all(
-                      color: Colors.white,
-                      width: 3,
-                    ),
+                    border: Border.all(color: Colors.white, width: 3),
                     boxShadow: const [
-                      BoxShadow(
-                        color: Colors.black26,
-                        blurRadius: 8,
-                      ),
+                      BoxShadow(color: Colors.black26, blurRadius: 8),
                     ],
                   ),
+                ),
+              ),
+              ...demoPlaces.map(
+                (place) => buildPlaceMarker(
+                  context,
+                  place,
+                  () {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(place.name),
+                        duration: const Duration(seconds: 2),
+                      ),
+                    );
+                  },
                 ),
               ),
             ],
