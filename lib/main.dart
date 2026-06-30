@@ -1,24 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
-import 'main_navigation.dart';
-import 'theme/app_theme.dart';
+import 'app/app.dart';
 
 void main() {
-  runApp(const HalalFoodApp());
-}
+  WidgetsFlutterBinding.ensureInitialized();
 
-class HalalFoodApp extends StatelessWidget {
-  const HalalFoodApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Halal Food',
-      debugShowCheckedModeBanner: false,
-
-      theme: AppTheme.lightTheme,
-
-      home: const MainNavigation(),
-    );
-  }
+  runApp(
+    const HalalFoodApp(),
+  );
 }
