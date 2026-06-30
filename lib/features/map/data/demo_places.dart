@@ -1,44 +1,81 @@
 import '../models/place.dart';
+import '../models/place_category.dart';
 
 const demoPlaces = [
-
   Place(
     id: '1',
     name: 'Halal Burger',
-    category: 'Restaurant',
+    category: PlaceCategory.restaurant,
+    address: 'ул. Тверская, 12, Москва',
+    phone: '+7 (999) 111-11-11',
     latitude: 55.7563,
     longitude: 37.6188,
     rating: 4.9,
+    reviews: 256,
     verified: true,
+    isOpen: true,
+    image: 'assets/images/halal_burger.jpg',
+    services: [
+      'Халяль',
+      'Wi-Fi',
+      'Доставка',
+    ],
   ),
-
   Place(
     id: '2',
     name: 'Halal Coffee',
-    category: 'Cafe',
+    category: PlaceCategory.cafe,
+    address: 'ул. Арбат, 8, Москва',
+    phone: '+7 (999) 222-22-22',
     latitude: 55.7546,
     longitude: 37.6165,
     rating: 4.8,
+    reviews: 142,
     verified: true,
+    isOpen: true,
+    image: 'assets/images/halal_coffee.jpg',
+    services: [
+      'Кофе',
+      'Десерты',
+      'Wi-Fi',
+    ],
   ),
-
   Place(
     id: '3',
     name: 'Halal Market',
-    category: 'Market',
+    category: PlaceCategory.market,
+    address: 'Проспект Мира, 25, Москва',
+    phone: '+7 (999) 333-33-33',
     latitude: 55.7578,
     longitude: 37.6158,
     rating: 4.7,
+    reviews: 97,
     verified: true,
+    isOpen: false,
+    image: 'assets/images/halal_market.jpg',
+    services: [
+      'Продукты',
+      'Мясо',
+      'Самовывоз',
+    ],
   ),
-
   Place(
     id: '4',
     name: 'Central Mosque',
-    category: 'Mosque',
+    category: PlaceCategory.mosque,
+    address: 'Выползов пер., 7, Москва',
+    phone: '+7 (495) 681-49-04',
     latitude: 55.7588,
     longitude: 37.6202,
     rating: 5.0,
+    reviews: 1860,
     verified: true,
+    isOpen: true,
+    image: 'assets/images/mosque.jpg',
+    services: [
+      'Намаз',
+      'Омовение',
+      'Парковка',
+    ],
   ),
 ];
