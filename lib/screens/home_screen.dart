@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../core/providers/user_location_provider.dart';
+import '../features/map/data/places_repository.dart';
+import '../features/map/presentation/widgets/place_bottom_sheet.dart';
 import '../shared/data/categories.dart';
-import '../shared/data/demo_places.dart';
 import '../app/theme/app_spacing.dart';
 import '../app/theme/app_text_styles.dart';
 import '../widgets/home/category_card.dart';
@@ -12,6 +15,24 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final location = context.watch<UserLocationProvider>();
+
+    // Все места с расстоянием до пользователя (если позиция известна).
+    final items = const PlacesRepository()
+        .getAllPlaces()
+        .map(
+          (place) => (
+      place: place,
+      distance: location.distanceTo(place.latitude, place.longitude),
+      ),
+    )
+        .toList();
+
+    // Ближайшие места показываем первыми.
+    if (location.position != null) {
+      items.sort((a, b) => a.distance!.compareTo(b.distance!));
+    }
+
     return Scaffold(
       body: SafeArea(
         child: ListView(
@@ -80,8 +101,17 @@ class HomeScreen extends StatelessWidget {
 
             const SizedBox(height: AppSpacing.md),
 
-            ...demoPlaces.map(
-                  (place) => PlaceCard(place: place),
+            ...items.map(
+                  (item) => PlaceCard(
+                place: item.place,
+                distanceMeters: item.distance,
+                onTap: () {
+                  showModalBottomSheet(
+                    context: context,
+                    builder: (_) => PlaceBottomSheet(place: item.place),
+                  );
+                },
+              ),
             ),
           ],
         ),

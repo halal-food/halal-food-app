@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../core/services/launcher_service.dart';
+import '../../../favorites/favorites_provider.dart';
 import '../../models/place.dart';
 import '../../models/place_category.dart';
 
@@ -18,9 +20,6 @@ class PlaceBottomSheet extends StatefulWidget {
 }
 
 class _PlaceBottomSheetState extends State<PlaceBottomSheet> {
-  // Пока только локальное состояние, без сохранения.
-  bool isFavorite = false;
-
   final LauncherService _launcher = LauncherService();
 
   Place get place => widget.place;
@@ -48,6 +47,9 @@ class _PlaceBottomSheetState extends State<PlaceBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final favorites = context.watch<FavoritesProvider>();
+    final isFavorite = favorites.isFavorite(place.id);
+
     return SafeArea(
       top: false,
       child: Container(
@@ -211,7 +213,7 @@ class _PlaceBottomSheetState extends State<PlaceBottomSheet> {
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton.icon(
-                  onPressed: () => setState(() => isFavorite = !isFavorite),
+                  onPressed: () => favorites.toggle(place.id),
                   icon: Icon(
                     isFavorite ? Icons.favorite : Icons.favorite_border,
                     color: isFavorite ? Colors.red : null,
