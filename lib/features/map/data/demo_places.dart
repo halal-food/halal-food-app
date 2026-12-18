@@ -14,7 +14,7 @@ const demoPlaces = [
     reviews: 256,
     verified: true,
     isOpen: true,
-    image: 'assets/images/halal_burger.jpg',
+    image: 'assets/images/places/halal_burger.jpg',
     services: [
       'Халяль',
       'Wi-Fi',
@@ -23,7 +23,7 @@ const demoPlaces = [
   ),
   Place(
     id: '2',
-    name: 'Halal Coffee',
+    name: 'Halal cafe',
     category: PlaceCategory.cafe,
     address: 'ул. Арбат, 8, Москва',
     phone: '+7 (999) 222-22-22',
@@ -33,7 +33,7 @@ const demoPlaces = [
     reviews: 142,
     verified: true,
     isOpen: true,
-    image: 'assets/images/halal_coffee.jpg',
+    image: 'assets/images/places/halal_cafe.jpg',
     services: [
       'Кофе',
       'Десерты',
@@ -52,7 +52,7 @@ const demoPlaces = [
     reviews: 97,
     verified: true,
     isOpen: false,
-    image: 'assets/images/halal_market.jpg',
+    image: 'assets/images/places/halal_market.jpg',
     services: [
       'Продукты',
       'Мясо',
@@ -71,7 +71,7 @@ const demoPlaces = [
     reviews: 1860,
     verified: true,
     isOpen: true,
-    image: 'assets/images/mosque.jpg',
+    image: 'assets/images/places/halal_mosque.jpg',
     services: [
       'Намаз',
       'Омовение',

@@ -1,3 +1,4 @@
+import '../widgets/place_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:geolocator/geolocator.dart';
@@ -99,10 +100,10 @@ class _MapScreenState extends State<MapScreen> {
                   context,
                   place,
                   () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(place.name),
-                        duration: const Duration(seconds: 2),
+                    showModalBottomSheet(
+                      context: context,
+                      builder: (_) => PlaceBottomSheet(
+                        place: place,
                       ),
                     );
                   },
