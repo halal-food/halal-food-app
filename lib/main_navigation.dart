@@ -1,22 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import 'screens/home_screen.dart';
+import 'core/providers/navigation_provider.dart';
 import 'features/map/presentation/screens/map_screen.dart';
-import 'screens/search_screen.dart';
 import 'screens/favorites_screen.dart';
+import 'screens/home_screen.dart';
+import 'screens/search_screen.dart';
 import 'screens/settings_screen.dart';
 
-class MainNavigation extends StatefulWidget {
+class MainNavigation extends StatelessWidget {
   const MainNavigation({super.key});
 
-  @override
-  State<MainNavigation> createState() => _MainNavigationState();
-}
-
-class _MainNavigationState extends State<MainNavigation> {
-  int currentIndex = 0;
-
-  final List<Widget> screens = const [
+  static const List<Widget> screens = [
     HomeScreen(),
     MapScreen(),
     SearchScreen(),
@@ -26,20 +21,18 @@ class _MainNavigationState extends State<MainNavigation> {
 
   @override
   Widget build(BuildContext context) {
+    final navigation = context.watch<NavigationProvider>();
+
     return Scaffold(
       // IndexedStack хранит все вкладки живыми: карта не перезагружается
       // и не запрашивает GPS заново при каждом переключении.
       body: IndexedStack(
-        index: currentIndex,
+        index: navigation.index,
         children: screens,
       ),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
-        onDestinationSelected: (index) {
-          setState(() {
-            currentIndex = index;
-          });
-        },
+        selectedIndex: navigation.index,
+        onDestinationSelected: navigation.goTo,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),

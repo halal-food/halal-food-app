@@ -39,6 +39,14 @@ class FavoritesProvider extends ChangeNotifier {
     await _save();
   }
 
+  /// Полностью очищает избранное.
+  Future<void> clear() async {
+    if (_ids.isEmpty) return;
+    _ids.clear();
+    notifyListeners();
+    await _save();
+  }
+
   Future<void> _save() async {
     try {
       final prefs = _prefs ??= await SharedPreferences.getInstance();

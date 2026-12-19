@@ -21,6 +21,20 @@ extension PlaceCategoryX on PlaceCategory {
     }
   }
 
+  /// Название во множественном числе: для карточек категорий и фильтров.
+  String get pluralLabel {
+    switch (this) {
+      case PlaceCategory.restaurant:
+        return 'Рестораны';
+      case PlaceCategory.cafe:
+        return 'Кафе';
+      case PlaceCategory.market:
+        return 'Магазины';
+      case PlaceCategory.mosque:
+        return 'Мечети';
+    }
+  }
+
   IconData get icon {
     switch (this) {
       case PlaceCategory.restaurant:

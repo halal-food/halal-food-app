@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../core/providers/navigation_provider.dart';
 import '../core/providers/user_location_provider.dart';
 import '../features/map/data/places_repository.dart';
+import '../features/map/models/place_category.dart';
 import '../features/map/presentation/widgets/place_bottom_sheet.dart';
-import '../shared/data/categories.dart';
+import '../features/search/search_provider.dart';
 import '../app/theme/app_spacing.dart';
 import '../app/theme/app_text_styles.dart';
 import '../widgets/home/category_card.dart';
@@ -16,6 +18,8 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final location = context.watch<UserLocationProvider>();
+    final search = context.read<SearchProvider>();
+    final navigation = context.read<NavigationProvider>();
 
     // Все места с расстоянием до пользователя (если позиция известна).
     final items = const PlacesRepository()
@@ -60,7 +64,11 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
 
             FilledButton.icon(
-              onPressed: () {},
+              onPressed: () {
+                // Открываем поиск без фильтров: ближайшие места первыми.
+                search.reset();
+                navigation.goTo(AppTab.search);
+              },
               icon: const Icon(Icons.search),
               label: const Text("Найти рядом"),
             ),
@@ -77,7 +85,7 @@ class HomeScreen extends StatelessWidget {
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              itemCount: categories.length,
+              itemCount: PlaceCategory.values.length,
               gridDelegate:
               const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
@@ -86,8 +94,14 @@ class HomeScreen extends StatelessWidget {
                 childAspectRatio: 1.2,
               ),
               itemBuilder: (context, index) {
+                final category = PlaceCategory.values[index];
+
                 return CategoryCard(
-                  category: categories[index],
+                  category: category,
+                  onTap: () {
+                    search.openWithCategory(category);
+                    navigation.goTo(AppTab.search);
+                  },
                 );
               },
             ),
