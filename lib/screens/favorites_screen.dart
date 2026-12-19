@@ -9,6 +9,7 @@ import '../features/map/models/place_category.dart';
 import '../features/map/presentation/widgets/place_bottom_sheet.dart';
 import '../widgets/common/load_error_view.dart';
 import '../widgets/common/place_image.dart';
+import '../widgets/common/trust_badge.dart';
 
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});
@@ -111,14 +112,8 @@ class _FavoriteCard extends StatelessWidget {
                             ),
                           ),
                         ),
-                        if (place.verified) ...[
-                          const SizedBox(width: 6),
-                          const Icon(
-                            Icons.verified,
-                            size: 16,
-                            color: AppColors.success,
-                          ),
-                        ],
+                        const SizedBox(width: 6),
+                        TrustBadge(place: place, compact: true, size: 16),
                       ],
                     ),
                     const SizedBox(height: 4),

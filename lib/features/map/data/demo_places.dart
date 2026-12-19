@@ -1,7 +1,8 @@
 import '../models/place.dart';
 import '../models/place_category.dart';
+import '../models/place_details.dart';
 
-const demoPlaces = [
+final demoPlaces = [
   Place(
     id: '1',
     name: 'Halal Burger',
@@ -15,10 +16,42 @@ const demoPlaces = [
     verified: true,
     isOpen: true,
     image: 'assets/images/places/halal_burger.jpg',
-    services: [
-      'Халяль',
-      'Wi-Fi',
-      'Доставка',
+    images: const [
+      'assets/images/places/halal_burger.jpg',
+      'assets/images/places/halal_cafe.jpg',
+    ],
+    services: const ['Халяль', 'Wi-Fi', 'Доставка'],
+    description:
+    'Бургеры из говядины и курицы на гриле. Мясо только халяль, '
+        'готовим на отдельной линии.',
+    workingHours: 'Пн–Вс 10:00–23:00',
+    website: 'https://example.com/halal-burger',
+    verifiedBy: 'Команда Halal Food',
+    verifiedAt: DateTime(2026, 12, 10),
+    certificate: HalalCertificate(
+      issuer: 'Совет муфтиев (пример)',
+      number: 'HL-2026-0142',
+      validUntil: DateTime(2027, 6, 30),
+      image: 'https://picsum.photos/seed/halal-cert-1/600/800',
+    ),
+    halalFacts: const [
+      'Мясо от сертифицированного поставщика',
+      'Без алкоголя в меню и на кухне',
+      'Отдельная линия приготовления',
+    ],
+    reviewItems: [
+      PlaceReview(
+        author: 'Али',
+        rating: 5,
+        text: 'Очень вкусно, чисто, всё халяль. Приходим семьёй.',
+        date: DateTime(2026, 12, 1),
+      ),
+      PlaceReview(
+        author: 'Мария',
+        rating: 4,
+        text: 'Хорошие бургеры, вечером бывает много людей.',
+        date: DateTime(2026, 11, 20),
+      ),
     ],
   ),
   Place(
@@ -34,10 +67,22 @@ const demoPlaces = [
     verified: true,
     isOpen: true,
     image: 'assets/images/places/halal_cafe.jpg',
-    services: [
-      'Кофе',
-      'Десерты',
-      'Wi-Fi',
+    services: const ['Кофе', 'Десерты', 'Wi-Fi'],
+    description: 'Уютное кафе на Арбате: кофе, выпечка и десерты без алкоголя.',
+    workingHours: 'Пн–Пт 08:00–22:00, Сб–Вс 09:00–23:00',
+    verifiedBy: 'Команда Halal Food',
+    verifiedAt: DateTime(2026, 11, 15),
+    halalFacts: const [
+      'Без алкоголя',
+      'Желатин только растительного происхождения',
+    ],
+    reviewItems: [
+      PlaceReview(
+        author: 'Амина',
+        rating: 5,
+        text: 'Лучшие десерты рядом. Спокойно и уютно.',
+        date: DateTime(2026, 12, 5),
+      ),
     ],
   ),
   Place(
@@ -53,11 +98,17 @@ const demoPlaces = [
     verified: true,
     isOpen: false,
     image: 'assets/images/places/halal_market.jpg',
-    services: [
-      'Продукты',
-      'Мясо',
-      'Самовывоз',
-    ],
+    services: const ['Продукты', 'Мясо', 'Самовывоз'],
+    description: 'Продуктовый магазин: халяль-мясо, бакалея, сладости.',
+    workingHours: 'Ежедневно 09:00–21:00',
+    verifiedBy: 'Мусульманская община района (пример)',
+    verifiedAt: DateTime(2026, 10, 3),
+    certificate: HalalCertificate(
+      issuer: 'Центр халяль-стандарта (пример)',
+      number: 'HM-77-0381',
+      validUntil: DateTime(2026, 9, 1),
+    ),
+    halalFacts: const ['Мясной отдел отдельно от остальных'],
   ),
   Place(
     id: '4',
@@ -72,10 +123,10 @@ const demoPlaces = [
     verified: true,
     isOpen: true,
     image: 'assets/images/places/halal_mosque.jpg',
-    services: [
-      'Намаз',
-      'Омовение',
-      'Парковка',
-    ],
+    services: const ['Намаз', 'Омовение', 'Парковка'],
+    description: 'Соборная мечеть. Пятничная проповедь, уроки для детей.',
+    workingHours: 'Ежедневно, по времени намазов',
+    verifiedBy: 'Команда Halal Food',
+    verifiedAt: DateTime(2026, 9, 12),
   ),
 ];

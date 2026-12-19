@@ -9,6 +9,7 @@ import '../../features/favorites/favorites_provider.dart';
 import '../../features/map/models/place.dart';
 import '../../features/map/models/place_category.dart';
 import '../common/place_image.dart';
+import '../common/trust_badge.dart';
 
 class PlaceCard extends StatelessWidget {
   final Place place;
@@ -88,11 +89,7 @@ class PlaceCard extends StatelessWidget {
                           style: AppTextStyles.title,
                         ),
                       ),
-                      if (place.verified)
-                        const Icon(
-                          Icons.verified,
-                          color: AppColors.success,
-                        ),
+                      TrustBadge(place: place, compact: true),
                     ],
                   ),
                   const SizedBox(height: AppSpacing.sm),

@@ -13,7 +13,46 @@
       "verified": true,
       "isOpen": true,
       "image": "assets/images/places/halal_burger.jpg",
-      "services": ["Халяль", "Wi-Fi", "Доставка"]
+      "images": [
+        "assets/images/places/halal_burger.jpg",
+        "https://picsum.photos/seed/halal1a/1000/700",
+        "https://picsum.photos/seed/halal1b/1000/700"
+      ],
+      "services": [
+        "Халяль",
+        "Wi-Fi",
+        "Доставка"
+      ],
+      "description": "Бургеры из говядины и курицы на гриле. Мясо только халяль, готовим на отдельной линии.",
+      "workingHours": "Пн–Вс 10:00–23:00",
+      "website": "https://example.com/halal-burger",
+      "verifiedBy": "Команда Halal Food",
+      "verifiedAt": "2026-12-10",
+      "certificate": {
+        "issuer": "Совет муфтиев (пример)",
+        "number": "HL-2026-0142",
+        "validUntil": "2027-06-30",
+        "image": "https://picsum.photos/seed/halal-cert-1/600/800"
+      },
+      "halalFacts": [
+        "Мясо от сертифицированного поставщика",
+        "Без алкоголя в меню и на кухне",
+        "Отдельная линия приготовления"
+      ],
+      "reviewItems": [
+        {
+          "author": "Али",
+          "rating": 5,
+          "text": "Очень вкусно, чисто, всё халяль. Приходим семьёй.",
+          "date": "2026-12-01"
+        },
+        {
+          "author": "Мария",
+          "rating": 4,
+          "text": "Хорошие бургеры, вечером бывает много людей.",
+          "date": "2026-11-20"
+        }
+      ]
     },
     {
       "id": "2",
@@ -28,7 +67,32 @@
       "verified": true,
       "isOpen": true,
       "image": "assets/images/places/halal_cafe.jpg",
-      "services": ["Кофе", "Десерты", "Wi-Fi"]
+      "services": [
+        "Кофе",
+        "Десерты",
+        "Wi-Fi"
+      ],
+      "description": "Уютное кафе на Арбате: кофе, выпечка и десерты без алкоголя.",
+      "workingHours": "Пн–Пт 08:00–22:00, Сб–Вс 09:00–23:00",
+      "verifiedBy": "Команда Halal Food",
+      "verifiedAt": "2026-11-15",
+      "certificate": {
+        "issuer": "Центр халяль-стандарта (пример)",
+        "number": "HC-55-0912",
+        "validUntil": "2026-06-01"
+      },
+      "halalFacts": [
+        "Без алкоголя",
+        "Желатин только растительного происхождения"
+      ],
+      "reviewItems": [
+        {
+          "author": "Амина",
+          "rating": 5,
+          "text": "Лучшие десерты рядом. Спокойно и уютно.",
+          "date": "2026-12-05"
+        }
+      ]
     },
     {
       "id": "5",
@@ -43,7 +107,11 @@
       "verified": false,
       "isOpen": true,
       "image": "https://picsum.photos/seed/halal5/800/450",
-      "services": ["Халяль", "Навынос"]
+      "services": [
+        "Халяль",
+        "Навынос"
+      ],
+      "workingHours": "Ежедневно 10:00–02:00"
     }
   ]
 }

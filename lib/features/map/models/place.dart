@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'place_category.dart';
+import 'place_details.dart';
 
 class Place {
   final String id;
@@ -18,16 +19,43 @@ class Place {
 
   final double rating;
 
+  /// Общее число отзывов.
   final int reviews;
 
+  /// Заведение проверено командой приложения.
   final bool verified;
 
   final bool isOpen;
 
-  /// Путь к картинке в assets (assets/...) или ссылка (https://...).
+  /// Главная картинка (обложка): путь в assets (assets/...) или ссылка (https://...).
   final String image;
 
   final List<String> services;
+
+  // ---- Расширенная информация (всё необязательно) ----
+
+  /// Галерея фото. Если пусто, показывается только [image].
+  final List<String> images;
+
+  final String description;
+
+  /// Часы работы одной строкой, например «Пн–Вс 10:00–23:00».
+  final String workingHours;
+
+  final String website;
+
+  /// Кто проверил заведение, например «Команда Halal Food».
+  final String verifiedBy;
+
+  final DateTime? verifiedAt;
+
+  final HalalCertificate? certificate;
+
+  /// Что именно подтверждено: «Мясо от сертифицированного поставщика» и т.д.
+  final List<String> halalFacts;
+
+  /// Последние отзывы (не обязательно все).
+  final List<PlaceReview> reviewItems;
 
   const Place({
     required this.id,
@@ -43,7 +71,35 @@ class Place {
     required this.isOpen,
     required this.image,
     required this.services,
+    this.images = const [],
+    this.description = '',
+    this.workingHours = '',
+    this.website = '',
+    this.verifiedBy = '',
+    this.verifiedAt,
+    this.certificate,
+    this.halalFacts = const [],
+    this.reviewItems = const [],
   });
+
+  /// Все фото для галереи: [images] или, если их нет, только [image].
+  List<String> get gallery {
+    if (images.isNotEmpty) return images;
+    if (image.isNotEmpty) return [image];
+    return const [];
+  }
+
+  /// Есть сертификат, срок которого не истёк.
+  bool get hasValidCertificate {
+    final cert = certificate;
+    return cert != null && !cert.isExpired;
+  }
+
+  HalalTrust get trustLevel {
+    if (hasValidCertificate) return HalalTrust.certified;
+    if (verified) return HalalTrust.teamVerified;
+    return HalalTrust.unverified;
+  }
 
   /// Создаёт место из JSON. Обязательны: id, name, category, latitude, longitude.
   /// category: restaurant | cafe | market | mosque.
@@ -52,6 +108,13 @@ class Place {
     if (category == null) {
       throw FormatException('Unknown category: ${json['category']}');
     }
+
+    List<String> stringList(Object? value) =>
+        (value as List?)?.map((e) => e.toString()).toList() ??
+            const <String>[];
+
+    final certJson = json['certificate'];
+    final reviewsJson = json['reviewItems'];
 
     return Place(
       id: json['id'].toString(),
@@ -66,10 +129,23 @@ class Place {
       verified: (json['verified'] as bool?) ?? false,
       isOpen: (json['isOpen'] as bool?) ?? false,
       image: (json['image'] as String?) ?? '',
-      services: (json['services'] as List?)
-          ?.map((service) => service.toString())
-          .toList() ??
-          const <String>[],
+      services: stringList(json['services']),
+      images: stringList(json['images']),
+      description: (json['description'] as String?) ?? '',
+      workingHours: (json['workingHours'] as String?) ?? '',
+      website: (json['website'] as String?) ?? '',
+      verifiedBy: (json['verifiedBy'] as String?) ?? '',
+      verifiedAt: DateTime.tryParse((json['verifiedAt'] as String?) ?? ''),
+      certificate: certJson is Map
+          ? HalalCertificate.fromJson(certJson.cast<String, dynamic>())
+          : null,
+      halalFacts: stringList(json['halalFacts']),
+      reviewItems: reviewsJson is List
+          ? reviewsJson
+          .whereType<Map>()
+          .map((r) => PlaceReview.fromJson(r.cast<String, dynamic>()))
+          .toList()
+          : const [],
     );
   }
 

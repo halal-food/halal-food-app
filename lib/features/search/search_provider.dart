@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../map/models/place.dart';
 import '../map/models/place_category.dart';
+import '../map/models/place_details.dart';
 
 /// Состояние поиска: запрос и фильтры. Общее для главной и вкладки «Поиск».
 class SearchProvider extends ChangeNotifier {
@@ -68,7 +69,9 @@ class SearchProvider extends ChangeNotifier {
     return places.where((place) {
       if (_category != null && place.category != _category) return false;
       if (_onlyOpen && !place.isOpen) return false;
-      if (_onlyVerified && !place.verified) return false;
+      if (_onlyVerified && place.trustLevel == HalalTrust.unverified) {
+        return false;
+      }
       if (needle.isEmpty) return true;
 
       final haystack = [

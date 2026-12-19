@@ -3,10 +3,13 @@ import 'package:provider/provider.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../core/services/launcher_service.dart';
+import '../../../../widgets/common/info_pill.dart';
+import '../../../../widgets/common/place_image.dart';
+import '../../../../widgets/common/trust_badge.dart';
 import '../../../favorites/favorites_provider.dart';
 import '../../models/place.dart';
 import '../../models/place_category.dart';
-import '../../../../widgets/common/place_image.dart';
+import '../screens/place_detail_screen.dart';
 
 class PlaceBottomSheet extends StatefulWidget {
   final Place place;
@@ -43,6 +46,15 @@ class _PlaceBottomSheetState extends State<PlaceBottomSheet> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message)),
+    );
+  }
+
+  /// Закрывает карточку и открывает полную страницу заведения.
+  void _openDetails() {
+    final navigator = Navigator.of(context);
+    navigator.pop();
+    navigator.push(
+      MaterialPageRoute(builder: (_) => PlaceDetailScreen(place: place)),
     );
   }
 
@@ -89,47 +101,34 @@ class _PlaceBottomSheetState extends State<PlaceBottomSheet> {
 
               const SizedBox(height: 16),
 
-              // Категория + статус
+              // Категория, статус и уровень доверия
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  _Badge(
+                  InfoPill(
                     icon: place.category.icon,
                     label: place.category.label,
                     color: place.category.color,
                   ),
-                  _Badge(
+                  InfoPill(
                     icon: place.isOpen ? Icons.circle : Icons.circle_outlined,
                     iconSize: 10,
                     label: place.isOpen ? 'Открыто' : 'Закрыто',
                     color: place.isOpen ? AppColors.success : AppColors.error,
                   ),
+                  TrustBadge(place: place),
                 ],
               ),
 
               const SizedBox(height: 12),
 
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      place.name,
-                      style: const TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  if (place.verified)
-                    const Tooltip(
-                      message: 'Проверено Halal Food',
-                      child: Icon(
-                        Icons.verified,
-                        color: AppColors.success,
-                      ),
-                    ),
-                ],
+              Text(
+                place.name,
+                style: const TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
 
               const SizedBox(height: 8),
@@ -179,23 +178,35 @@ class _PlaceBottomSheetState extends State<PlaceBottomSheet> {
               SizedBox(
                 width: double.infinity,
                 child: FilledButton.icon(
-                  onPressed: _openRoute,
-                  icon: const Icon(Icons.directions),
-                  label: const Text('Маршрут'),
+                  onPressed: _openDetails,
+                  icon: const Icon(Icons.info_outline),
+                  label: const Text('Подробнее'),
                 ),
               ),
 
-              if (place.phone.isNotEmpty) ...[
-                const SizedBox(height: 12),
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton.icon(
-                    onPressed: _call,
-                    icon: const Icon(Icons.phone),
-                    label: const Text('Позвонить'),
+              const SizedBox(height: 12),
+
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: _openRoute,
+                      icon: const Icon(Icons.directions),
+                      label: const Text('Маршрут'),
+                    ),
                   ),
-                ),
-              ],
+                  if (place.phone.isNotEmpty) ...[
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: _call,
+                        icon: const Icon(Icons.phone),
+                        label: const Text('Позвонить'),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
 
               const SizedBox(height: 12),
 
@@ -213,46 +224,6 @@ class _PlaceBottomSheetState extends State<PlaceBottomSheet> {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _Badge extends StatelessWidget {
-  final IconData icon;
-  final double iconSize;
-  final String label;
-  final Color color;
-
-  const _Badge({
-    required this.icon,
-    required this.label,
-    required this.color,
-    this.iconSize = 16,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: iconSize, color: color),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: TextStyle(
-              color: color,
-              fontWeight: FontWeight.w600,
-              fontSize: 13,
-            ),
-          ),
-        ],
       ),
     );
   }
