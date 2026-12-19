@@ -32,7 +32,7 @@ final demoPlaces = [
       issuer: 'Совет муфтиев (пример)',
       number: 'HL-2026-0142',
       validUntil: DateTime(2027, 6, 30),
-      image: 'https://picsum.photos/seed/halal-cert-1/600/800',
+      image: 'assets/images/places/sample_certificate.png',
     ),
     halalFacts: const [
       'Мясо от сертифицированного поставщика',

@@ -32,7 +32,7 @@
         "issuer": "Совет муфтиев (пример)",
         "number": "HL-2026-0142",
         "validUntil": "2027-06-30",
-        "image": "https://picsum.photos/seed/halal-cert-1/600/800"
+        "image": "assets/images/places/sample_certificate.png"
       },
       "halalFacts": [
         "Мясо от сертифицированного поставщика",
