@@ -1,0 +1,49 @@
+{
+  "places": [
+    {
+      "id": "1",
+      "name": "Halal Burger",
+      "category": "restaurant",
+      "address": "ул. Тверская, 12, Москва",
+      "phone": "+7 (999) 111-11-11",
+      "latitude": 55.7563,
+      "longitude": 37.6188,
+      "rating": 4.9,
+      "reviews": 256,
+      "verified": true,
+      "isOpen": true,
+      "image": "assets/images/places/halal_burger.jpg",
+      "services": ["Халяль", "Wi-Fi", "Доставка"]
+    },
+    {
+      "id": "2",
+      "name": "Halal cafe",
+      "category": "cafe",
+      "address": "ул. Арбат, 8, Москва",
+      "phone": "+7 (999) 222-22-22",
+      "latitude": 55.7546,
+      "longitude": 37.6165,
+      "rating": 4.8,
+      "reviews": 142,
+      "verified": true,
+      "isOpen": true,
+      "image": "assets/images/places/halal_cafe.jpg",
+      "services": ["Кофе", "Десерты", "Wi-Fi"]
+    },
+    {
+      "id": "5",
+      "name": "Шаурма на Покровке",
+      "category": "cafe",
+      "address": "ул. Покровка, 20, Москва",
+      "phone": "+7 (999) 555-55-55",
+      "latitude": 55.7597,
+      "longitude": 37.6486,
+      "rating": 4.6,
+      "reviews": 87,
+      "verified": false,
+      "isOpen": true,
+      "image": "https://picsum.photos/seed/halal5/800/450",
+      "services": ["Халяль", "Навынос"]
+    }
+  ]
+}

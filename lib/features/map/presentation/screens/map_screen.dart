@@ -6,7 +6,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/controllers/map_controller.dart';
 import '../../../../core/providers/user_location_provider.dart';
 
-import '../../data/demo_places.dart';
+import '../../../places/places_provider.dart';
 import '../widgets/place_bottom_sheet.dart';
 import '../widgets/place_marker.dart';
 
@@ -85,6 +85,7 @@ class _MapScreenState extends State<MapScreen> {
   @override
   Widget build(BuildContext context) {
     final user = userPosition;
+    final places = context.watch<PlacesProvider>().places;
 
     return Scaffold(
       floatingActionButton: FloatingActionButton(
@@ -138,7 +139,7 @@ class _MapScreenState extends State<MapScreen> {
                     ),
                   ),
                 ),
-              ...demoPlaces.map(
+              ...places.map(
                     (place) => buildPlaceMarker(
                   context,
                   place,

@@ -4,10 +4,12 @@ import 'package:provider/provider.dart';
 import '../app/theme/app_colors.dart';
 import '../app/theme/app_spacing.dart';
 import '../core/providers/user_location_provider.dart';
-import '../features/map/data/places_repository.dart';
 import '../features/map/models/place_category.dart';
 import '../features/map/presentation/widgets/place_bottom_sheet.dart';
+import '../features/places/places_provider.dart';
 import '../features/search/search_provider.dart';
+import '../widgets/common/load_error_view.dart';
+import '../widgets/common/offline_banner.dart';
 import '../widgets/home/place_card.dart';
 
 class SearchScreen extends StatefulWidget {
@@ -49,9 +51,10 @@ class _SearchScreenState extends State<SearchScreen> {
   Widget build(BuildContext context) {
     final search = context.watch<SearchProvider>();
     final location = context.watch<UserLocationProvider>();
+    final placesState = context.watch<PlacesProvider>();
 
     final items = search
-        .apply(const PlacesRepository().getAllPlaces())
+        .apply(placesState.places)
         .map(
           (place) => (
       place: place,
@@ -80,6 +83,11 @@ class _SearchScreenState extends State<SearchScreen> {
       ),
       body: Column(
         children: [
+          if (placesState.isOffline)
+            const Padding(
+              padding: EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0),
+              child: OfflineBanner(),
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(
               AppSpacing.md,
@@ -172,33 +180,44 @@ class _SearchScreenState extends State<SearchScreen> {
             ),
           ),
           Expanded(
-            child: items.isEmpty
+            child: placesState.isLoading && placesState.places.isEmpty
+                ? const Center(child: CircularProgressIndicator())
+                : placesState.hasError && placesState.places.isEmpty
+                ? LoadErrorView(
+              message: placesState.errorMessage,
+              onRetry: placesState.load,
+            )
+                : items.isEmpty
                 ? const _NothingFound()
-                : ListView.builder(
-              keyboardDismissBehavior:
-              ScrollViewKeyboardDismissBehavior.onDrag,
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                0,
-                AppSpacing.md,
-                AppSpacing.md,
-              ),
-              itemCount: items.length,
-              itemBuilder: (context, index) {
-                final item = items[index];
+                : RefreshIndicator(
+              onRefresh: placesState.refresh,
+              child: ListView.builder(
+                physics: const AlwaysScrollableScrollPhysics(),
+                keyboardDismissBehavior:
+                ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  0,
+                  AppSpacing.md,
+                  AppSpacing.md,
+                ),
+                itemCount: items.length,
+                itemBuilder: (context, index) {
+                  final item = items[index];
 
-                return PlaceCard(
-                  place: item.place,
-                  distanceMeters: item.distance,
-                  onTap: () {
-                    FocusScope.of(context).unfocus();
-                    showModalBottomSheet(
-                      context: context,
-                      builder: (_) => PlaceBottomSheet(place: item.place),
-                    );
-                  },
-                );
-              },
+                  return PlaceCard(
+                    place: item.place,
+                    distanceMeters: item.distance,
+                    onTap: () {
+                      FocusScope.of(context).unfocus();
+                      showModalBottomSheet(
+                        context: context,
+                        builder: (_) => PlaceBottomSheet(place: item.place),
+                      );
+                    },
+                  );
+                },
+              ),
             ),
           ),
         ],

@@ -3,10 +3,12 @@ import 'package:provider/provider.dart';
 
 import '../app/theme/app_colors.dart';
 import '../features/favorites/favorites_provider.dart';
-import '../features/map/data/places_repository.dart';
+import '../features/places/places_provider.dart';
 import '../features/map/models/place.dart';
 import '../features/map/models/place_category.dart';
 import '../features/map/presentation/widgets/place_bottom_sheet.dart';
+import '../widgets/common/load_error_view.dart';
+import '../widgets/common/place_image.dart';
 
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});
@@ -14,11 +16,11 @@ class FavoritesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final favorites = context.watch<FavoritesProvider>();
-    const repository = PlacesRepository();
+    final provider = context.watch<PlacesProvider>();
 
     // Берём только те id, для которых место ещё существует.
     final places = favorites.ids
-        .map(repository.getById)
+        .map(provider.getById)
         .whereType<Place>()
         .toList();
 
@@ -26,7 +28,14 @@ class FavoritesScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Избранное'),
       ),
-      body: places.isEmpty
+      body: provider.isLoading && provider.places.isEmpty
+          ? const Center(child: CircularProgressIndicator())
+          : provider.hasError && provider.places.isEmpty && !favorites.isEmpty
+          ? LoadErrorView(
+        message: provider.errorMessage,
+        onRetry: provider.load,
+      )
+          : places.isEmpty
           ? const _EmptyState()
           : ListView.separated(
         padding: const EdgeInsets.all(16),
@@ -77,22 +86,11 @@ class _FavoriteCard extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(12),
-                child: Image.asset(
-                  place.image,
+                child: PlaceImage(
+                  source: place.image,
                   width: 72,
                   height: 72,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      width: 72,
-                      height: 72,
-                      color: Colors.grey.shade300,
-                      child: const Icon(
-                        Icons.image_not_supported,
-                        color: Colors.grey,
-                      ),
-                    );
-                  },
+                  iconSize: 24,
                 ),
               ),
               const SizedBox(width: 12),

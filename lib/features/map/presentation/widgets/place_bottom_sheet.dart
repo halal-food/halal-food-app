@@ -6,6 +6,7 @@ import '../../../../core/services/launcher_service.dart';
 import '../../../favorites/favorites_provider.dart';
 import '../../models/place.dart';
 import '../../models/place_category.dart';
+import '../../../../widgets/common/place_image.dart';
 
 class PlaceBottomSheet extends StatefulWidget {
   final Place place;
@@ -78,24 +79,11 @@ class _PlaceBottomSheetState extends State<PlaceBottomSheet> {
 
               ClipRRect(
                 borderRadius: BorderRadius.circular(16),
-                child: Image.asset(
-                  place.image,
+                child: PlaceImage(
+                  source: place.image,
                   width: double.infinity,
                   height: 180,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      height: 180,
-                      width: double.infinity,
-                      color: Colors.grey.shade300,
-                      alignment: Alignment.center,
-                      child: const Icon(
-                        Icons.image_not_supported,
-                        size: 50,
-                        color: Colors.grey,
-                      ),
-                    );
-                  },
+                  iconSize: 50,
                 ),
               ),
 
@@ -197,16 +185,17 @@ class _PlaceBottomSheetState extends State<PlaceBottomSheet> {
                 ),
               ),
 
-              const SizedBox(height: 12),
-
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton.icon(
-                  onPressed: _call,
-                  icon: const Icon(Icons.phone),
-                  label: const Text('Позвонить'),
+              if (place.phone.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: _call,
+                    icon: const Icon(Icons.phone),
+                    label: const Text('Позвонить'),
+                  ),
                 ),
-              ),
+              ],
 
               const SizedBox(height: 12),
 

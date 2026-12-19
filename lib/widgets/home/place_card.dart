@@ -8,6 +8,7 @@ import '../../app/theme/app_text_styles.dart';
 import '../../features/favorites/favorites_provider.dart';
 import '../../features/map/models/place.dart';
 import '../../features/map/models/place_category.dart';
+import '../common/place_image.dart';
 
 class PlaceCard extends StatelessWidget {
   final Place place;
@@ -48,24 +49,10 @@ class PlaceCard extends StatelessWidget {
           children: [
             Stack(
               children: [
-                Image.asset(
-                  place.image,
+                PlaceImage(
+                  source: place.image,
                   width: double.infinity,
                   height: 150,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      height: 150,
-                      width: double.infinity,
-                      color: Colors.grey.shade300,
-                      alignment: Alignment.center,
-                      child: const Icon(
-                        Icons.image_not_supported,
-                        size: 40,
-                        color: Colors.grey,
-                      ),
-                    );
-                  },
                 ),
                 Positioned(
                   top: 8,
