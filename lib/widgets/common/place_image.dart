@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 /// Картинка места: из assets (assets/...) или из сети (https://...).
@@ -49,7 +50,10 @@ class PlaceImage extends StatelessWidget {
         height: height,
         fit: fit,
         placeholder: (_, __) => _placeholder(loading: true),
-        errorWidget: (_, __, ___) => _placeholder(),
+        errorWidget: (_, url, error) {
+          debugPrint('PlaceImage: не загрузилась ссылка $url ($error)');
+          return _placeholder();
+        },
       );
     }
 
@@ -58,7 +62,10 @@ class PlaceImage extends StatelessWidget {
       width: width,
       height: height,
       fit: fit,
-      errorBuilder: (_, __, ___) => _placeholder(),
+      errorBuilder: (_, error, __) {
+        debugPrint('PlaceImage: нет файла в assets: $source ($error)');
+        return _placeholder();
+      },
     );
   }
 }
